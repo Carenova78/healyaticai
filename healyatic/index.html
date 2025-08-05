@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealyticAI | Find Health Services</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <header><h1>HealyticAI – Your Healthcare Navigator</h1></header>
+  <section id="map" style="height: 500px;"></section>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([51.505, -0.09], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Sample marker
+    L.marker([51.505, -0.09]).addTo(map)
+      .bindPopup('NHS Clinic<br><a href="https://www.nhs.uk">Visit Site</a>')
+      .openPopup();
+  </script>
+</body>
+</html>
